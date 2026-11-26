@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SWEET DREAMS | Repostería Artesanal - Sopachuy</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Playfair Display, Great Vibes & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome para iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: '#FFFDF9',
+                        blush: '#FCEEF2',
+                        rosePastel: '#F4C2D7',
+                        roseDeep: '#D97B93',
+                        choco: '#3E2723',
+                        chocoLight: '#5D4037',
+                        gold: '#C59B27',
+                        goldLight: '#E5C365'
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        script: ['"Great Vibes"', 'cursive'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Estilos personalizados y animaciones suaves */
+        body {
+            background-color: #FFFDF9;
+            color: #3E2723;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .glass-panel {
+            background: rgba(255, 253, 249, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        .gold-gradient {
+            background: linear-gradient(135deg, #C59B27 0%, #E5C365 50%, #B08518 100%);
+        }
+
+        .gold-text {
+            background: linear-gradient(135deg, #B08518 0%, #D4AF37 50%, #9A7210 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .card-hover {
+            transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .card-hover:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 35px -10px rgba(62, 39, 35, 0.14);
+        }
+
+        /* Animación de flotación suave para el logo */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+        .animate-float {
+            animation: floatSlow 4s ease-in-out infinite;
+        }
+
+        /* Scrollbar personalizada para el chat */
+        .chat-scroll::-webkit-scrollbar {
+            width: 5px;
+        }
+        .chat-scroll::-webkit-scrollbar-track {
+            background: #FCEEF2;
+        }
+        .chat-scroll::-webkit-scrollbar-thumb {
+            background: #D97B93;
+            border-radius: 10px;
+        }
+
+        /* Animación puntos escribiendo */
+        .typing-dot {
+            animation: typingBlink 1.4s infinite both;
+        }
+        .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+        .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+        @keyframes typingBlink {
+            0%, 80%, 100% { opacity: 0.2; transform: scale(0.8); }
+            40% { opacity: 1; transform: scale(1.1); }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-rosePastel selection:text-choco">
+
+    <!-- ===================================================================== -->
+    <!-- 1. GATEKEEPER / PANEL DE ACCESO CON API KEY DE GROQ                   -->
+    <!-- ===================================================================== -->
+    <div id="api-gatekeeper" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-gradient-to-br from-choco via-[#2A1916] to-chocoLight transition-opacity duration-500">
+        <!-- Decoración de fondo -->
+        <div class="absolute inset-0 overflow-hidden pointer-events-none opacity-20">
+            <div class="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-rosePastel blur-3xl"></div>
+            <div class="absolute -bottom-24 -right-24 w-96 h-96 rounded-full bg-gold blur-3xl"></div>
+        </div>
+
+        <div class="relative w-full max-w-md bg-cream rounded-3xl shadow-2xl border border-gold/30 p-8 sm:p-10 text-center">
+            <!-- Logo SVG en el Gatekeeper -->
+            <div class="mx-auto w-20 h-20 mb-3 flex items-center justify-center">
+                <svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-md">
+                    <circle cx="60" cy="60" r="56" fill="#FCEEF2" stroke="#C59B27" stroke-width="2.5"/>
+                    <!-- Base Cupcake -->
+                    <path d="M36 68 L44 94 C45 97 48 98 51 98 L69 98 C72 98 75 97 76 94 L84 68 Z" fill="#D97B93"/>
+                    <path d="M46 68 L50 98 M60 68 L60 98 M74 68 L70 98" stroke="#FFFDF9" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+                    <!-- Crema / Frosting -->
+                    <path d="M30 68 C25 68 25 56 35 54 C33 43 45 36 55 39 C58 29 73 30 75 41 C86 41 91 52 84 58 C92 61 90 68 82 68 Z" fill="#FFFDF9" stroke="#3E2723" stroke-width="2" stroke-linejoin="round"/>
+                    <!-- Cereza y brillo dorado -->
+                    <circle cx="60" cy="27" r="7" fill="#C59B27"/>
+                    <path d="M60 20 Q66 12 72 15" fill="none" stroke="#3E2723" stroke-width="2" stroke-linecap="round"/>
+                    <circle cx="58" cy="25" r="2" fill="#FFFDF9"/>
+                </svg>
+            </div>
+
+            <h1 class="font-serif text-2xl sm:text-3xl font-bold tracking-wider text-choco">SWEET DREAMS</h1>
+            <p class="font-script text-2xl text-roseDeep -mt-1 mb-4">Alta Repostería • Sopachuy</p>
+
+            <div class="bg-blush/70 border border-rosePastel rounded-2xl p-4 mb-6 text-left">
+                <div class="flex items-center gap-2 text-choco font-semibold text-sm mb-1">
+                    <i class="fas fa-key text-gold"></i>
+                    <span>Acceso Exclusivo con Groq API</span>
+                </div>
+                <p class="text-xs text-chocoLight leading-relaxed">
+                    Ingresa tu llave de API de Groq (<code class="bg-white px-1.5 py-0.5 rounded text-roseDeep font-mono">gsk_...</code>) como contraseña para entrar a la tienda y activar nuestro asistente virtual repostero. Se guardará de forma segura en tu navegador.
+                </p>
+            </div>
+
+            <form id="api-key-form" class="space-y-4">
+                <div class="relative">
+                    <input 
+                        type="password" 
+                        id="groq-api-input" 
+                        placeholder="gsk_xxxxxxxxxxxxxxxxxxxxxxxxxxxx" 
+                        required
+                        class="w-full pl-4 pr-12 py-3.5 rounded-2xl bg-white border-2 border-rosePastel focus:border-gold focus:outline-none text-sm font-mono text-choco shadow-inner transition"
+                    >
+                    <button 
+                        type="button" 
+                        id="toggle-key-visibility"
+                        class="absolute right-3.5 top-1/2 -translate-y-1/2 text-chocoLight hover:text-choco p-1"
+                        title="Mostrar u ocultar llave"
+                    >
+                        <i class="fas fa-eye" id="eye-icon"></i>
+                    </button>
+                </div>
+
+                <p id="api-error-msg" class="hidden text-xs text-red-600 font-medium bg-red-50 py-2 px-3 rounded-xl border border-red-200"></p>
+
+                <button 
+                    type="submit" 
+                    class="w-full py-3.5 px-6 rounded-2xl gold-gradient text-white font-semibold tracking-wide shadow-lg hover:shadow-xl hover:opacity-95 active:scale-[0.99] transition flex items-center justify-center gap-2"
+                >
+                    <span>Entrar a Sweet Dreams</span>
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+            </form>
+
+            <div class="mt-5 pt-4 border-t border-rosePastel/50 flex items-center justify-between text-xs text-chocoLight">
+                <span><i class="fas fa-shield-alt text-gold mr-1"></i>Guardado en LocalStorage</span>
+                <a href="https://console.groq.com/keys" target="_blank" rel="noopener" class="text-roseDeep hover:underline font-medium">
+                    Obtener API Key <i class="fas fa-external-link-alt text-[10px]"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- CONTENIDO PRINCIPAL DE LA PÁGINA WEB                                  -->
+    <!-- ===================================================================== -->
+    <div id="main-app" class="hidden min-h-screen flex flex-col">
+
+        <!-- BARRA SUPERIOR DE ANUNCIOS -->
+        <div class="bg-choco text-cream text-xs py-2 px-4 text-center tracking-wide">
+            <span class="text-goldLight font-semibold">✨ Pedidos artesanales en Sopachuy:</span> 
+            Escríbenos al <a href="https://wa.me/59163347328" target="_blank" class="underline hover:text-rosePastel">63347328</a> o al <a href="https://wa.me/59163346443" target="_blank" class="underline hover:text-rosePastel">63346443</a>
+        </div>
+
+        <!-- HEADER CON LOGO ARRIBA Y NOMBRE "SWEET DREAMS" ABAJO + MENÚ -->
+        <header class="sticky top-0 z-30 glass-panel border-b border-rosePastel/60 shadow-sm">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+                <div class="flex flex-col md:flex-row items-center justify-between gap-3">
+                    
+                    <!-- Bloque Logo + Nombre debajo -->
+                    <a href="#inicio" class="flex flex-col items-center group focus:outline-none">
+                        <!-- Logotipo SVG Personalizado -->
+                        <div class="w-16 h-16 sm:w-20 sm:h-20 transition-transform duration-300 group-hover:scale-105">
+                            <svg viewBox="0 0 140 140" class="w-full h-full drop-shadow">
+                                <!-- Círculo exterior ornamental -->
+                                <circle cx="70" cy="70" r="65" fill="#FCEEF2" stroke="#C59B27" stroke-width="2.5"/>
+                                <circle cx="70" cy="70" r="59" fill="none" stroke="#D97B93" stroke-width="1" stroke-dasharray="4 3"/>
+                                
+                                <!-- Plato base -->
+                                <ellipse cx="70" cy="107" rx="38" ry="6" fill="#C59B27"/>
+                                <path d="M36 105 Q70 113 104 105" fill="none" stroke="#3E2723" stroke-width="1.5"/>
+                                
+                                <!-- Piso inferior pastel -->
+                                <rect x="42" y="81" width="56" height="24" rx="4" fill="#F4C2D7" stroke="#3E2723" stroke-width="1.8"/>
+                                <!-- Glaseado chorreando piso inferior -->
+                                <path d="M42 84 Q49 93 56 85 Q63 94 70 85 Q77 94 84 85 Q91 93 98 84 L98 81 L42 81 Z" fill="#FFFDF9"/>
+                                
+                                <!-- Piso superior pastel -->
+                                <rect x="50" y="59" width="40" height="22" rx="4" fill="#FFFDF9" stroke="#3E2723" stroke-width="1.8"/>
+                                <!-- Detalles dorados -->
+                                <circle cx="58" cy="70" r="2" fill="#C59B27"/>
+                                <circle cx="70" cy="70" r="2" fill="#C59B27"/>
+                                <circle cx="82" cy="70" r="2" fill="#C59B27"/>
+                                
+                                <!-- Corona / Fresa y hojas en la cima -->
+                                <path d="M62 59 C60 49 65 42 70 42 C75 42 80 49 78 59 Z" fill="#D97B93" stroke="#3E2723" stroke-width="1.6"/>
+                                <path d="M64 44 L70 48 L76 44" fill="none" stroke="#C59B27" stroke-width="2" stroke-linecap="round"/>
+                                <!-- Estrellitas -->
+                                <path d="M34 45 L36 49 L40 51 L36 53 L34 57 L32 53 L28 51 L32 49 Z" fill="#C59B27"/>
+                                <path d="M106 45 L108 49 L112 51 L108 53 L106 57 L104 53 L100 51 L104 49 Z" fill="#C59B27"/>
+                            </svg>
+                        </div>
+                        <!-- Nombre SWEET DREAMS justo debajo del logo -->
+                        <div class="text-center mt-1">
+                            <span class="block font-serif text-xl sm:text-2xl font-bold tracking-[0.18em] text-choco leading-none">SWEET DREAMS</span>
+                            <span class="block font-script text-lg text-roseDeep leading-none mt-0.5">Repostería Artesanal</span>
+                        </div>
+                    </a>
+
+                    <!-- Menú de Navegación -->
+                    <nav class="flex flex-wrap items-center justify-center gap-2 sm:gap-6 text-sm font-medium">
+                        <a href="#inicio" class="px-3 py-2 rounded-xl text-choco hover:bg-blush hover:text-roseDeep transition">Inicio</a>
+                        <a href="#postres" class="px-3 py-2 rounded-xl text-choco hover:bg-blush hover:text-roseDeep transition">Nuestros Postres</a>
+                        <a href="#ubicacion" class="px-3 py-2 rounded-xl text-choco hover:bg-blush hover:text-roseDeep transition">Ubicación</a>
+                        <a href="#contacto" class="px-3 py-2 rounded-xl text-choco hover:bg-blush hover:text-roseDeep transition">Contacto</a>
+                        
+                        <!-- Botón discreto para cambiar API Key -->
+                        <button 
+                            onclick="logoutApiKey()" 
+                            class="px-3 py-2 rounded-xl bg-blush/80 hover:bg-rosePastel/50 text-chocoLight hover:text-choco text-xs flex items-center gap-1.5 border border-rosePastel transition"
+                            title="Cambiar o cerrar sesión de API Key de Groq"
+                        >
+                            <i class="fas fa-key text-gold"></i>
+                            <span class="hidden sm:inline">API Key</span>
+                        </button>
+                    </nav>
+                </div>
+            </div>
+        </header>
+
+        <!-- ===================================================================== -->
+        <!-- SECCIÓN HERO / INICIO                                                 -->
+        <!-- ===================================================================== -->
+        <section id="inicio" class="relative overflow-hidden bg-gradient-to-b from-blush/70 via-cream to-cream py-12 sm:py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                    
+                    <div class="lg:col-span-7 text-center lg:text-left space-y-6">
+                        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-gold/40 shadow-sm text-xs font-semibold text-choco">
+                            <span class="w-2 h-2 rounded-full bg-gold animate-ping"></span>
+                            <span>Hecho con amor en Sopachuy, Chuquisaca</span>
+                        </div>
+                        
+                        <h2 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-choco leading-tight">
+                            Endulzamos tus momentos más <span class="gold-text italic">especiales</span>
+                        </h2>
+                        
+                        <p class="text-base sm:text-lg text-chocoLight max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                            Bienvenido a <strong>SWEET DREAMS</strong>. Preparamos cada postre de manera artesanal con ingredientes frescos y seleccionados. Explora nuestra carta de 10 especialidades y haz tu pedido directo por WhatsApp.
+                        </p>
+
+                        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                            <a href="#postres" class="w-full sm:w-auto px-8 py-4 rounded-2xl gold-gradient text-white font-semibold shadow-lg hover:shadow-xl hover:opacity-95 transition flex items-center justify-center gap-2">
+                                <i class="fas fa-birthday-cake"></i>
+                                <span>Ver los 10 Postres</span>
+                            </a>
+                            <button onclick="toggleChat()" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-white border-2 border-rosePastel text-choco font-semibold hover:bg-blush transition flex items-center justify-center gap-2 shadow-sm">
+                                <i class="fas fa-robot text-roseDeep"></i>
+                                <span>Preguntar al Repostero IA</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Tarjeta decorativa derecha -->
+                    <div class="lg:col-span-5">
+                        <div class="relative mx-auto max-w-md bg-white p-6 sm:p-8 rounded-3xl shadow-xl border border-rosePastel/70 animate-float">
+                            <div class="absolute -top-4 -right-4 w-16 h-16 rounded-2xl gold-gradient text-white flex flex-col items-center justify-center shadow-lg rotate-6">
+                                <span class="text-xs font-bold uppercase">100%</span>
+                                <span class="text-[10px]">Casero</span>
+                            </div>
+
+                            <div class="text-center space-y-4">
+                                <div class="w-24 h-24 mx-auto rounded-full bg-blush flex items-center justify-center border-2 border-gold/40">
+                                    <i class="fas fa-cookie-bite text-4xl text-roseDeep"></i>
+                                </div>
+                                <h3 class="font-serif text-2xl font-bold text-choco">Pedidos Personalizados</h3>
+                                <p class="text-sm text-chocoLight">
+                                    ¿Tienes un cumpleaños, aniversario o antojo dulce en Sopachuy? Contáctanos directamente a cualquiera de nuestras líneas de atención:
+                                </p>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                                    <a href="https://wa.me/59163347328?text=Hola%20SWEET%20DREAMS%20%F0%9F%8D%B0%2C%20quisiera%20hacer%20una%20consulta%20sobre%20sus%20postres." target="_blank" class="py-3 px-4 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-white font-semibold text-sm flex items-center justify-center gap-2 shadow transition">
+                                        <i class="fab fa-whatsapp text-lg"></i>
+                                        <span>63347328</span>
+                                    </a>
+                                    <a href="https://wa.me/59163346443?text=Hola%20SWEET%20DREAMS%20%F0%9F%8D%B0%2C%20quisiera%20hacer%20una%20consulta%20sobre%20sus%20postres." target="_blank" class="py-3 px-4 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-white font-semibold text-sm flex items-center justify-center gap-2 shadow transition">
+                                        <i class="fab fa-whatsapp text-lg"></i>
+                                        <span>63346443</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- 3. CATÁLOGO DE 10 POSTRES CON IMÁGENES LOCALES                        -->
+        <!-- ===================================================================== -->
+        <section id="postres" class="py-16 bg-cream">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <!-- Encabezado de sección -->
+                <div class="text-center max-w-3xl mx-auto mb-10">
+                    <span class="text-roseDeep font-semibold tracking-widest uppercase text-xs">Carta de Especialidades</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-choco mt-1 mb-3">Nuestros 10 Postres Artesanales</h2>
+                    
+                </div>
+
+                <!-- Barra de filtro / buscador rápido -->
+                <div class="flex flex-col sm:flex-row items-center justify-between gap-4 bg-white p-4 rounded-2xl border border-rosePastel/60 shadow-sm mb-10">
+                    <div class="relative w-full sm:w-80">
+                        <i class="fas fa-search absolute left-3.5 top-1/2 -translate-y-1/2 text-chocoLight text-sm"></i>
+                        <input 
+                            type="text" 
+                            id="search-dessert" 
+                            placeholder="Buscar postre o ingrediente..." 
+                            class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-cream border border-rosePastel focus:border-gold focus:outline-none text-sm"
+                        >
+                    </div>
+                </div>
+
+                <!-- Cuadrícula de los 10 Postres (Renderizada dinámicamente por JS) -->
+                <div id="desserts-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Las tarjetas se generan automáticamente desde el script -->
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- 4. UBICACIÓN EN SOPACHUY, BOLIVIA                                     -->
+        <!-- ===================================================================== -->
+        <section id="ubicacion" class="py-16 bg-blush/50 border-y border-rosePastel/50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <span class="text-roseDeep font-semibold tracking-widest uppercase text-xs">Visítanos</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-choco mt-1">Nuestra Ubicación en Sopachuy</h2>
+                    <p class="text-chocoLight text-sm sm:text-base mt-2">
+                        Estamos en el corazón de Sopachuy, llevando dulzura a cada hogar y celebración de nuestro municipio.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                    <!-- Tarjeta de información -->
+                    <div class="lg:col-span-5 bg-white rounded-3xl p-8 shadow-lg border border-rosePastel/70 flex flex-col justify-between space-y-6">
+                        <div class="space-y-5">
+                            <div class="flex items-start gap-4">
+                                <div class="w-12 h-12 rounded-2xl bg-blush text-roseDeep flex items-center justify-center shrink-0 text-xl">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-serif text-xl font-bold text-choco">Dirección</h3>
+                                    <p class="text-sm text-chocoLight mt-1">
+                                        Zona Central, a pocos pasos de la Plaza Principal.<br>
+                                        <strong>Sopachuy, Provincia Tomina</strong><br>
+                                        Departamento de Chuquisaca, Bolivia.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-4">
+                                <div class="w-12 h-12 rounded-2xl bg-blush text-gold flex items-center justify-center shrink-0 text-xl">
+                                    <i class="fas fa-clock"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-serif text-xl font-bold text-choco">Horarios de Atención</h3>
+                                    <ul class="text-sm text-chocoLight mt-1 space-y-1">
+                                        <li><strong>Lunes a Sábado:</strong> 08:30 AM – 08:30 PM</li>
+                                        <li><strong>Domingos y Feriados:</strong> 09:30 AM – 07:00 PM</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-4">
+                                <div class="w-12 h-12 rounded-2xl bg-blush text-choco flex items-center justify-center shrink-0 text-xl">
+                                    <i class="fas fa-motorcycle"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-serif text-xl font-bold text-choco">Entregas en Sopachuy</h3>
+                                    <p class="text-sm text-chocoLight mt-1">
+                                        Contamos con entrega rápida en todo el área urbana de Sopachuy y recojo en tienda sin costo adicional.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <a 
+                            href="https://www.google.com/maps/search/?api=1&query=Sopachuy,+Chuquisaca,+Bolivia" 
+                            target="_blank" 
+                            rel="noopener"
+                            class="w-full py-3.5 px-5 rounded-2xl bg-choco hover:bg-chocoLight text-white font-semibold text-sm flex items-center justify-center gap-2 transition shadow"
+                        >
+                            <i class="fas fa-directions text-goldLight"></i>
+                            <span>Abrir en Google Maps</span>
+                        </a>
+                    </div>
+
+                    <!-- Mapa Embebido de Sopachuy -->
+                    <div class="lg:col-span-7 bg-white rounded-3xl overflow-hidden shadow-lg border border-rosePastel/70 min-h-[340px] relative">
+                        <iframe 
+                            title="Mapa de Sopachuy, Chuquisaca, Bolivia"
+                            src="https://maps.google.com/maps?q=Sopachuy,%20Chuquisaca,%20Bolivia&t=&z=15&ie=UTF8&iwloc=&output=embed" 
+                            class="w-full h-full min-h-[340px] border-0" 
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- 5. CONTACTO DIRECTO POR WHATSAPP (AMBOS NÚMEROS)                      -->
+        <!-- ===================================================================== -->
+        <section id="contacto" class="py-16 bg-cream">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="bg-gradient-to-br from-choco to-[#2B1A17] rounded-3xl p-8 sm:p-12 text-cream shadow-2xl relative overflow-hidden">
+                    <!-- Adorno visual -->
+                    <div class="absolute -right-12 -bottom-12 w-64 h-64 rounded-full bg-gold/10 blur-2xl pointer-events-none"></div>
+
+                    <div class="text-center max-w-2xl mx-auto mb-10">
+                        <span class="text-goldLight font-semibold tracking-widest uppercase text-xs">Atención Inmediata</span>
+                        <h2 class="font-serif text-3xl sm:text-4xl font-bold mt-1">Haz tu Pedido por WhatsApp</h2>
+                        <p class="text-rosePastel/90 text-sm sm:text-base mt-3">
+                            Escríbenos directamente a cualquiera de nuestros dos números oficiales en Sopachuy. ¡Estaremos encantados de atenderte!
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Línea 1: 63347328 -->
+                        <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-6 flex flex-col items-center text-center hover:bg-white/15 transition">
+                            <div class="w-14 h-14 rounded-full bg-[#25D366] text-white flex items-center justify-center text-2xl shadow-lg mb-4">
+                                <i class="fab fa-whatsapp"></i>
+                            </div>
+                            <span class="text-xs uppercase tracking-wider text-goldLight font-semibold">Línea de Pedidos 1</span>
+                            <h3 class="text-2xl font-bold tracking-wide mt-1">+591 63347328</h3>
+                            <p class="text-xs text-cream/80 mt-2 mb-5">Consultas rápidas, tortas enteras y disponibilidad diaria.</p>
+                            <a 
+                                href="https://wa.me/59163347328?text=Hola%20SWEET%20DREAMS%20Sopachuy%20%F0%9F%8D%B0%2C%20me%20gustar%C3%ADa%20realizar%20un%20pedido." 
+                                target="_blank" 
+                                rel="noopener"
+                                class="w-full py-3 px-5 rounded-xl bg-[#25D366] hover:bg-[#1ebe5d] text-white font-semibold text-sm flex items-center justify-center gap-2 shadow-md transition"
+                            >
+                                <i class="fab fa-whatsapp text-lg"></i>
+                                <span>Chatear al 63347328</span>
+                            </a>
+                        </div>
+
+                        <!-- Línea 2: 63346443 -->
+                        <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-6 flex flex-col items-center text-center hover:bg-white/15 transition">
+                            <div class="w-14 h-14 rounded-full bg-[#25D366] text-white flex items-center justify-center text-2xl shadow-lg mb-4">
+                                <i class="fab fa-whatsapp"></i>
+                            </div>
+                            <span class="text-xs uppercase tracking-wider text-goldLight font-semibold">Línea de Pedidos 2</span>
+                            <h3 class="text-2xl font-bold tracking-wide mt-1">+591 63346443</h3>
+                            <p class="text-xs text-cream/80 mt-2 mb-5">Eventos especiales, cotizaciones y entregas a domicilio.</p>
+                            <a 
+                                href="https://wa.me/59163346443?text=Hola%20SWEET%20DREAMS%20Sopachuy%20%F0%9F%8D%B0%2C%20quisiera%20informaci%C3%B3n%20sobre%20sus%20postres." 
+                                target="_blank" 
+                                rel="noopener"
+                                class="w-full py-3 px-5 rounded-xl bg-[#25D366] hover:bg-[#1ebe5d] text-white font-semibold text-sm flex items-center justify-center gap-2 shadow-md transition"
+                            >
+                                <i class="fab fa-whatsapp text-lg"></i>
+                                <span>Chatear al 63346443</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="bg-choco text-cream/80 py-10 mt-auto border-t border-gold/20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left">
+                <div>
+                    <span class="font-serif text-xl font-bold text-white tracking-wider">SWEET DREAMS</span>
+                    <p class="text-xs text-rosePastel mt-1">Repostería Artesanal • Sopachuy, Chuquisaca, Bolivia</p>
+                </div>
+                <div class="text-xs space-y-1">
+                    <p>WhatsApp: <a href="https://wa.me/59163347328" class="text-goldLight hover:underline">63347328</a> | <a href="https://wa.me/59163346443" class="text-goldLight hover:underline">63346443</a></p>
+                    <p class="text-cream/50">© 2026 SWEET DREAMS. Todos los derechos reservados.</p>
+                </div>
+            </div>
+        </footer>
+
+        <!-- ===================================================================== -->
+        <!-- MODAL DE SELECCIÓN DE NÚMERO DE WHATSAPP AL PEDIR UN POSTRE           -->
+        <!-- ===================================================================== -->
+        <div id="whatsapp-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+            <div class="bg-cream rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-rosePastel text-center relative">
+                <button onclick="closeWhatsAppModal()" class="absolute top-4 right-4 text-chocoLight hover:text-choco p-1">
+                    <i class="fas fa-times text-lg"></i>
+                </button>
+                <div class="w-14 h-14 mx-auto rounded-full bg-[#25D366]/15 text-[#25D366] flex items-center justify-center text-3xl mb-3">
+                    <i class="fab fa-whatsapp"></i>
+                </div>
+                <h3 class="font-serif text-xl font-bold text-choco">Pedir por WhatsApp</h3>
+                <p id="modal-dessert-name" class="text-sm text-roseDeep font-semibold mt-1"></p>
+                <p class="text-xs text-chocoLight mt-2 mb-5">Elige a cuál de nuestros números de Sopachuy deseas enviar tu pedido:</p>
+                
+                <div class="space-y-3">
+                    <a id="wa-link-1" href="#" target="_blank" rel="noopener" onclick="closeWhatsAppModal()" class="w-full py-3 px-4 rounded-xl bg-[#25D366] hover:bg-[#1ebe5d] text-white font-semibold text-sm flex items-center justify-center gap-2 shadow transition">
+                        <i class="fab fa-whatsapp text-lg"></i>
+                        <span>Enviar al 63347328</span>
+                    </a>
+                    <a id="wa-link-2" href="#" target="_blank" rel="noopener" onclick="closeWhatsAppModal()" class="w-full py-3 px-4 rounded-xl bg-choco hover:bg-chocoLight text-white font-semibold text-sm flex items-center justify-center gap-2 shadow transition">
+                        <i class="fab fa-whatsapp text-lg text-[#25D366]"></i>
+                        <span>Enviar al 63346443</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===================================================================== -->
+        <!-- 6. WIDGET FLOTANTE DE CHATBOT IMPULSADO POR GROQ API                  -->
+        <!-- ===================================================================== -->
+        <div class="fixed bottom-5 right-5 z-40 flex flex-col items-end">
+            
+            <!-- Ventana del Chatbot -->
+            <div id="chatbot-window" class="hidden mb-3 w-[92vw] sm:w-96 bg-cream rounded-3xl shadow-2xl border border-rosePastel overflow-hidden flex flex-col transition-all duration-300" style="height: 490px; max-height: 75vh;">
+                
+                <!-- Cabecera del Chat -->
+                <div class="bg-gradient-to-r from-choco to-chocoLight text-cream p-4 flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-rosePastel text-choco flex items-center justify-center font-bold shadow relative">
+                            <i class="fas fa-hat-chef text-lg"></i>
+                            <span class="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-[#25D366] border-2 border-choco"></span>
+                        </div>
+                        <div>
+                            <h4 class="font-serif font-bold text-sm leading-tight">Asistente Sweet Dreams</h4>
+                            <p class="text-[11px] text-goldLight">Repostero Virtual • Sopachuy</p>
+                        </div>
+                    </div>
+                    <button onclick="toggleChat()" class="text-cream/80 hover:text-white p-1.5 rounded-lg hover:bg-white/10 transition" title="Cerrar chat">
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                </div>
+
+                <!-- Área de Mensajes -->
+                <div id="chat-messages" class="flex-1 p-4 overflow-y-auto space-y-3 chat-scroll bg-blush/25 text-sm">
+                    <!-- Mensaje de bienvenida inicial -->
+                    <div class="flex items-start gap-2.5">
+                        <div class="w-7 h-7 rounded-full bg-rosePastel text-choco flex items-center justify-center text-xs shrink-0 mt-0.5">
+                            <i class="fas fa-birthday-cake"></i>
+                        </div>
+                        <div class="bg-white border border-rosePastel/70 text-choco p-3 rounded-2xl rounded-tl-none shadow-sm leading-relaxed">
+                            ¡Hola! Bienvenido a <strong>SWEET DREAMS</strong> en Sopachuy 🧁✨. Soy tu asistente repostero. Pregúntame sobre nuestros 10 postres, sus ingredientes, precios o cómo hacer tu pedido por WhatsApp.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sugerencias rápidas -->
+                <div class="px-3 py-2 bg-white border-t border-rosePastel/40 flex gap-1.5 overflow-x-auto no-scrollbar">
+                    <button onclick="sendQuickPrompt('¿Qué postres tienen y cuáles son sus precios?')" class="shrink-0 text-[11px] bg-blush hover:bg-rosePastel/50 text-choco px-2.5 py-1 rounded-full transition">
+                        🍰 Ver precios
+                    </button>
+                    <button onclick="sendQuickPrompt('¿Cuál postre me recomiendas si me gusta el chocolate?')" class="shrink-0 text-[11px] bg-blush hover:bg-rosePastel/50 text-choco px-2.5 py-1 rounded-full transition">
+                        🍫 Algo con chocolate
+                    </button>
+                    <button onclick="sendQuickPrompt('¿Dónde están ubicados y cuáles son sus números de WhatsApp?')" class="shrink-0 text-[11px] bg-blush hover:bg-rosePastel/50 text-choco px-2.5 py-1 rounded-full transition">
+                        📍 Ubicación y WhatsApp
+                    </button>
+                </div>
+
+                <!-- Formulario de entrada de texto -->
+                <form id="chat-form" class="p-3 bg-white border-t border-rosePastel/60 flex items-center gap-2">
+                    <input 
+                        type="text" 
+                        id="chat-input" 
+                        placeholder="Escribe tu consulta dulce..." 
+                        autocomplete="off"
+                        required
+                        class="flex-1 px-3.5 py-2.5 rounded-xl bg-cream border border-rosePastel focus:border-gold focus:outline-none text-sm text-choco"
+                    >
+                    <button 
+                        type="submit" 
+                        id="chat-send-btn"
+                        class="w-10 h-10 rounded-xl gold-gradient text-white flex items-center justify-center shadow hover:opacity-90 transition shrink-0"
+                        title="Enviar mensaje"
+                    >
+                        <i class="fas fa-paper-plane text-sm"></i>
+                    </button>
+                </form>
+            </div>
+
+            <!-- Botón Flotante para abrir/cerrar el chat -->
+            <button 
+                onclick="toggleChat()" 
+                class="group flex items-center gap-3 px-5 py-3.5 rounded-full gold-gradient text-white font-semibold shadow-xl hover:shadow-2xl hover:scale-105 active:scale-95 transition"
+            >
+                <i class="fas fa-comment-dots text-xl"></i>
+                <span class="text-sm hidden sm:inline">Chat Repostero</span>
+            </button>
+        </div>
+
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- JAVASCRIPT: LÓGICA DE API KEY, CATÁLOGO DE POSTRES Y GROQ CHATBOT     -->
+    <!-- ===================================================================== -->
+    <script>
+        // ---------------------------------------------------------------------
+        // 1. DATOS DE LOS 10 POSTRES DE SWEET DREAMS
+        // ---------------------------------------------------------------------
+        const DESSERTS_DATA = [
+            {
+                id: 1,
+                image: "postre1.jpg",
+                name: "Torta Tres Leches Artesanal",
+                price: "8Bs. (Porción) / 50Bs. (Entera)",
+                category: "Tortas Clásicas",
+                description: "Bizcochuelo esponjoso bañado en nuestra mezcla secreta de tres leches, coronado con merengue suizo flameado y un toque de canela.",
+                ingredients: ["Harina de trigo seleccionada", "Huevos frescos de granja", "Leche evaporada", "Leche condensada", "Crema de leche", "Merengue suizo", "Canela en polvo"]
+            },
+            {
+                id: 2,
+                image: "postre2.jpg",
+                name: "Cheesecake de Frutos Rojos",
+                price: "6Bs. (Porción) / 35 Bs. (Entero)",
+                category: "Fríos y Cremosos",
+                description: "Base crujiente de galleta artesanal con mantequilla, relleno suave de queso crema y cobertura natural de frutillas y moras.",
+                ingredients: ["Queso crema artesanal", "Galletas de vainilla", "Mantequilla sin sal", "Frutillas frescas", "Moras silvestres", "Crema batida", "Esencia de vainilla"]
+            },
+            {
+                id: 3,
+                image: "postre3.jpg",
+                name: "Brownie Supremo con Helado",
+                price: "8Bs. (Porción)",
+                category: "Chocolate",
+                description: "Brownie húmedo e intenso de cacao puro con nueces tostadas, servido tibio con una bola de helado de vainilla y fudge de chocolate.",
+                ingredients: ["Chocolate semi-amargo 70%", "Cacao alcalino", "Nueces caramelizadas", "Mantequilla", "Huevos", "Azúcar morena", "Helado artesanal de vainilla"]
+            },
+            {
+                id: 4,
+                image: "postre4.jpg",
+                name: "Alfajores de Maicena (Caja x6)",
+                price: "10Bs. (Caja de 6 unidades)",
+                category: "Bocaditos",
+                description: "Delicadas tapitas que se deshacen en la boca, generosamente rellenas de dulce de leche repostero y bordes con coco rallado.",
+                ingredients: ["Almidón de maíz (Maicena)", "Harina pastelera", "Mantequilla pomada", "Yemas de huevo", "Dulce de leche repostero", "Coco rallado fino", "Ralladura de limón"]
+            },
+            {
+                id: 5,
+                image: "postre5.jpg",
+                name: "Pie de Limón Merengado",
+                price: "6Bs. (Porción) / 30 Bs. (Entero)",
+                category: "Cítricos",
+                description: "Equilibrio perfecto entre la acidez refrescante del limón fresco, una base crocante y picos dorados de merengue italiano.",
+                ingredients: ["Jugo de limones frescos", "Ralladura cítrica", "Leche condensada", "Masa sablée crujiente", "Claras de huevo", "Azúcar refinada", "Mantequilla"]
+            },
+            {
+                id: 6,
+                image: "postre6.jpg",
+                name: "Tiramisú Clásico Italiano",
+                price: "12Bs. (Copa / Porción)",
+                category: "Especialidades",
+                description: "Capas de bizcochos de soletilla humedecidos en café espresso aromático, intercaladas con crema sedosa de mascarpone y cacao.",
+                ingredients: ["Queso mascarpone", "Bizcochos de soletilla", "Café espresso pasado", "Yemas pasteurizadas", "Crema de leche", "Cacao amargo en polvo", "Toque de vainilla"]
+            },
+            {
+                id: 7,
+                image: "postre7.jpg",
+                name: "Cupcakes de Vainilla y Fresas (x4)",
+                price: "15Bs. (Pack de 4 unidades)",
+                category: "Cupcakes",
+                description: "Esponjosos ponqués de vainilla natural rellenos de mermelada casera de frutilla y decorados con buttercream sedoso.",
+                ingredients: ["Extracto natural de vainilla", "Harina tamizada", "Leche entera", "Mantequilla", "Mermelada casera de fresa", "Buttercream de queso", "Frutillas frescas"]
+            },
+            {
+                id: 8,
+                image: "postre8.jpg",
+                name: "Flan Casero al Caramelo",
+                price: "5Bs. (Porción individual)",
+                category: "Tradicionales",
+                description: "Receta tradicional horneada a baño María para lograr una textura cremosa sin burbujas, bañado en caramelo líquido dorado.",
+                ingredients: ["Leche fresca entera", "Huevos enteros", "Azúcar caramelizada", "Leche condensada", "Vaina de vainilla", "Pizca de sal"]
+            },
+            {
+                id: 9,
+                image: "postre9.jpg",
+                name: "Rollos de Canela Glaseados (x2)",
+                price: "7 Bs. (Pack de 2 unidades)",
+                category: "Panadería Dulce",
+                description: "Masa brioche suave y aromática enrollada con azúcar mascabo y canela ceilán, cubiertos con glaseado cremoso de queso.",
+                ingredients: ["Harina de fuerza", "Canela molida aromática", "Azúcar mascabo", "Mantequilla", "Levadura fresca", "Leche tibia", "Glaseado de queso crema"]
+            },
+            {
+                id: 10,
+                image: "postre10.jpg",
+                name: "Pastel de Chocolate Belga",
+                price: "8Bs. (Porción) / 80 Bs. (Entero)",
+                category: "Chocolate",
+                description: "Tres capas húmedas de bizcocho de cacao intenso rellenas y cubiertas con ganache brillante de chocolate belga.",
+                ingredients: ["Chocolate belga oscuro", "Cacao puro en polvo", "Crema de leche", "Café suave (realza el cacao)", "Aceite vegetal y mantequilla", "Huevos", "Virutas de chocolate"]
+            }
+        ];
+
+        const STORAGE_KEY = 'sweet_dreams_groq_key';
+        let chatHistory = [];
+
+        // ---------------------------------------------------------------------
+        // 2. GESTIÓN DE LA API KEY DE GROQ (GATEKEEPER + LOCALSTORAGE)
+        // ---------------------------------------------------------------------
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedKey = localStorage.getItem(STORAGE_KEY);
+            if (savedKey && savedKey.trim().length > 10) {
+                unlockApp();
+            }
+
+            renderDesserts(DESSERTS_DATA);
+            setupEventListeners();
+        });
+
+        function setupEventListeners() {
+            // Mostrar / Ocultar API Key
+            const toggleBtn = document.getElementById('toggle-key-visibility');
+            const keyInput = document.getElementById('groq-api-input');
+            const eyeIcon = document.getElementById('eye-icon');
+
+            toggleBtn.addEventListener('click', () => {
+                if (keyInput.type === 'password') {
+                    keyInput.type = 'text';
+                    eyeIcon.classList.replace('fa-eye', 'fa-eye-slash');
+                } else {
+                    keyInput.type = 'password';
+                    eyeIcon.classList.replace('fa-eye-slash', 'fa-eye');
+                }
+            });
+
+            // Enviar formulario de acceso con API Key
+            document.getElementById('api-key-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const rawKey = keyInput.value.trim();
+                const errorBox = document.getElementById('api-error-msg');
+
+                if (!rawKey.startsWith('gsk_') || rawKey.length < 20) {
+                    errorBox.textContent = 'Por favor ingresa una API Key válida de Groq (debe comenzar con "gsk_").';
+                    errorBox.classList.remove('hidden');
+                    return;
+                }
+
+                errorBox.classList.add('hidden');
+                localStorage.setItem(STORAGE_KEY, rawKey);
+                unlockApp();
+            });
+
+            // Buscador en tiempo real de postres
+            document.getElementById('search-dessert').addEventListener('input', (e) => {
+                const term = e.target.value.toLowerCase().trim();
+                const filtered = DESSERTS_DATA.filter(d => 
+                    d.name.toLowerCase().includes(term) ||
+                    d.description.toLowerCase().includes(term) ||
+                    d.ingredients.some(ing => ing.toLowerCase().includes(term))
+                );
+                renderDesserts(filtered);
+            });
+
+            // Envío de mensajes en el Chatbot
+            document.getElementById('chat-form').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const input = document.getElementById('chat-input');
+                const message = input.value.trim();
+                if (!message) return;
+
+                input.value = '';
+                await handleUserChatMessage(message);
+            });
+        }
+
+        function unlockApp() {
+            const gate = document.getElementById('api-gatekeeper');
+            const app = document.getElementById('main-app');
+            gate.classList.add('opacity-0', 'pointer-events-none');
+            setTimeout(() => {
+                gate.classList.add('hidden');
+                app.classList.remove('hidden');
+            }, 350);
+        }
+
+        function logoutApiKey() {
+            localStorage.removeItem(STORAGE_KEY);
+            document.getElementById('groq-api-input').value = '';
+            const gate = document.getElementById('api-gatekeeper');
+            const app = document.getElementById('main-app');
+            app.classList.add('hidden');
+            gate.classList.remove('hidden', 'opacity-0', 'pointer-events-none');
+        }
+
+        // ---------------------------------------------------------------------
+        // 3. RENDERIZADO DE LOS 10 POSTRES + CARGA DE IMAGEN LOCAL
+        // ---------------------------------------------------------------------
+        function renderDesserts(list) {
+            const grid = document.getElementById('desserts-grid');
+            grid.innerHTML = '';
+
+            if (list.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full text-center py-12 bg-white rounded-3xl border border-rosePastel">
+                        <i class="fas fa-search text-3xl text-roseDeep mb-2"></i>
+                        <p class="text-choco font-medium">No encontramos postres con ese término.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            list.forEach((item) => {
+                // Verificamos si el usuario ya cargó una foto localmente en esta sesión
+                const imgSrc = item.image;
+                const fallbackUrl = `https://placehold.co/600x420/FCEEF2/3E2723?text=${encodeURIComponent(item.name)}`;
+
+                const card = document.createElement('article');
+                card.className = 'bg-white rounded-3xl overflow-hidden border border-rosePastel/70 shadow-md card-hover flex flex-col';
+                card.innerHTML = `
+                    <!-- Contenedor de Imagen Local -->
+                    <div class="relative h-60 bg-blush overflow-hidden group">
+                        <img 
+                            id="dessert-img-${item.id}"
+                            src="${imgSrc}" 
+                            alt="${item.name}" 
+                            onerror="this.onerror=null; this.src='${fallbackUrl}';"
+                            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                        >
+                        
+                        <!-- Etiqueta de categoría -->
+                        <span class="absolute top-3 left-3 bg-white/95 backdrop-blur-sm text-choco text-[11px] font-bold px-3 py-1 rounded-full shadow-sm border border-rosePastel">
+                            ${item.category}
+                        </span>
+                    </div>
+
+                    <!-- Cuerpo de la Tarjeta -->
+                    <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                        <div>
+                            <div class="flex items-start justify-between gap-2">
+                                <h3 class="font-serif text-xl font-bold text-choco leading-snug">${item.id}. ${item.name}</h3>
+                            </div>
+                            <p class="text-gold font-bold text-sm mt-1">${item.price}</p>
+                            
+                            <p class="text-sm text-chocoLight mt-3 leading-relaxed">
+                                ${item.description}
+                            </p>
+
+                            <!-- Lista de Ingredientes -->
+                            <div class="mt-4 pt-3 border-t border-rosePastel/50">
+                                <h4 class="text-xs font-bold uppercase tracking-wider text-roseDeep mb-2 flex items-center gap-1.5">
+                                    <i class="fas fa-mortar-pestle"></i>
+                                    <span>Ingredientes principales:</span>
+                                </h4>
+                                <div class="flex flex-wrap gap-1.5">
+                                    ${item.ingredients.map(ing => `
+                                        <span class="text-[11px] bg-blush/80 text-choco px-2.5 py-1 rounded-lg border border-rosePastel/50">
+                                            ${ing}
+                                        </span>
+                                    `).join('')}
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Botón de Pedido por WhatsApp -->
+                        <button 
+                            onclick="openWhatsAppModal('${item.name.replace(/'/g, "\\'")}', '${item.price.replace(/'/g, "\\'")}')"
+                            class="w-full py-3 px-4 rounded-2xl bg-[#25D366] hover:bg-[#1ebe5d] text-white font-semibold text-sm flex items-center justify-center gap-2 shadow-sm hover:shadow transition mt-4"
+                        >
+                            <i class="fab fa-whatsapp text-lg"></i>
+                            <span>Pedir este postre</span>
+                        </button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // ---------------------------------------------------------------------
+        // 4. MODAL DE WHATSAPP CON LOS 2 NÚMEROS (63347328 y 63346443)
+        // ---------------------------------------------------------------------
+        function openWhatsAppModal(dessertName, price) {
+            const modal = document.getElementById('whatsapp-modal');
+            document.getElementById('modal-dessert-name').textContent = `${dessertName} (${price})`;
+            
+            const text = encodeURIComponent(`Hola SWEET DREAMS Sopachuy 🍰, quisiera pedir: *${dessertName}* (${price}). ¿Tienen disponibilidad?`);
+            document.getElementById('wa-link-1').href = `https://wa.me/59163347328?text=${text}`;
+            document.getElementById('wa-link-2').href = `https://wa.me/59163346443?text=${text}`;
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeWhatsAppModal() {
+            const modal = document.getElementById('whatsapp-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // ---------------------------------------------------------------------
+        // 5. CHATBOT FUNCIONAL CON GROQ API
+        // ---------------------------------------------------------------------
+        function toggleChat() {
+            const chatWin = document.getElementById('chatbot-window');
+            chatWin.classList.toggle('hidden');
+            if (!chatWin.classList.contains('hidden')) {
+                document.getElementById('chat-input').focus();
+            }
+        }
+
+        function sendQuickPrompt(text) {
+            const chatWin = document.getElementById('chatbot-window');
+            if (chatWin.classList.contains('hidden')) {
+                chatWin.classList.remove('hidden');
+            }
+            handleUserChatMessage(text);
+        }
+
+        function appendMessage(role, text) {
+            const container = document.getElementById('chat-messages');
+            const wrapper = document.createElement('div');
+
+            if (role === 'user') {
+                wrapper.className = 'flex justify-end';
+                wrapper.innerHTML = `
+                    <div class="bg-choco text-cream px-4 py-2.5 rounded-2xl rounded-tr-none max-w-[82%] shadow-sm text-sm leading-relaxed">
+                        ${escapeHtml(text)}
+                    </div>
+                `;
+            } else {
+                wrapper.className = 'flex items-start gap-2.5';
+                // Formateo básico de negritas y saltos de línea
+                const formatted = escapeHtml(text)
+                    .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+                    .replace(/\n/g, '<br>');
+
+                wrapper.innerHTML = `
+                    <div class="w-7 h-7 rounded-full bg-rosePastel text-choco flex items-center justify-center text-xs shrink-0 mt-0.5">
+                        <i class="fas fa-birthday-cake"></i>
+                    </div>
+                    <div class="bg-white border border-rosePastel/70 text-choco p-3 rounded-2xl rounded-tl-none max-w-[85%] shadow-sm text-sm leading-relaxed">
+                        ${formatted}
+                    </div>
+                `;
+            }
+
+            container.appendChild(wrapper);
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function showTypingIndicator() {
+            const container = document.getElementById('chat-messages');
+            const indicator = document.createElement('div');
+            indicator.id = 'typing-indicator';
+            indicator.className = 'flex items-start gap-2.5';
+            indicator.innerHTML = `
+                <div class="w-7 h-7 rounded-full bg-rosePastel text-choco flex items-center justify-center text-xs shrink-0">
+                    <i class="fas fa-birthday-cake"></i>
+                </div>
+                <div class="bg-white border border-rosePastel/70 px-4 py-3 rounded-2xl rounded-tl-none shadow-sm flex items-center gap-1">
+                    <span class="w-2 h-2 rounded-full bg-roseDeep typing-dot"></span>
+                    <span class="w-2 h-2 rounded-full bg-roseDeep typing-dot"></span>
+                    <span class="w-2 h-2 rounded-full bg-roseDeep typing-dot"></span>
+                </div>
+            `;
+            container.appendChild(indicator);
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function removeTypingIndicator() {
+            const el = document.getElementById('typing-indicator');
+            if (el) el.remove();
+        }
+
+        async function handleUserChatMessage(userText) {
+            const apiKey = localStorage.getItem(STORAGE_KEY);
+            if (!apiKey) {
+                appendMessage('assistant', '⚠️ No se encontró tu API Key de Groq. Por favor vuelve a ingresarla.');
+                return;
+            }
+
+            appendMessage('user', userText);
+            chatHistory.push({ role: 'user', content: userText });
+
+            const sendBtn = document.getElementById('chat-send-btn');
+            sendBtn.disabled = true;
+            showTypingIndicator();
+
+            // Construcción del contexto del negocio para el modelo de Groq
+            const menuSummary = DESSERTS_DATA.map(d => 
+                `- ${d.name} (${d.price}): ${d.description}. Ingredientes: ${d.ingredients.join(', ')}.`
+            ).join('\n');
+
+            const systemPrompt = `Eres el amable, cálido y experto maestro repostero y asesor de ventas de la repostería artesanal "SWEET DREAMS", ubicada en Sopachuy, Chuquisaca, Bolivia (Zona Central, cerca de la Plaza Principal).
+Tus datos de contacto oficiales por WhatsApp son: +591 63347328 y +591 63346443.
+Horarios: Lunes a Sábado de 08:30 a 20:30, Domingos de 09:30 a 19:00.
+
+Este es nuestro catálogo exacto de 10 postres con sus precios e ingredientes:
+${menuSummary}
+
+Instrucciones de comportamiento:
+1. Responde siempre en español de forma cordial, apetitosa y concisa.
+2. Recomienda postres según los gustos del cliente basándote estrictamente en nuestros 10 postres e ingredientes.
+3. Cuando el cliente quiera comprar o pedir, invítalo a escribir por WhatsApp al 63347328 o al 63346443.
+4. No inventes postres que no estén en la lista.`;
+
+            try {
+                const response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${apiKey}`,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        model: 'qwen/qwen3.8-27b',
+                        messages: [
+                            { role: 'system', content: systemPrompt },
+                            ...chatHistory.slice(-8) // Mantiene los últimos 8 mensajes de contexto
+                        ],
+                        temperature: 0.7,
+                        max_tokens: 450
+                    })
+                });
+
+                const data = await response.json();
+                removeTypingIndicator();
+
+                if (!response.ok) {
+                    const errMsg = data?.error?.message || 'Error al conectar con Groq API.';
+                    appendMessage('assistant', `❌ Hubo un problema con tu API Key de Groq: ${errMsg}. Puedes cambiarla desde el botón "API Key" en el menú superior.`);
+                } else {
+                    const reply = data.choices[0].message.content;
+                    chatHistory.push({ role: 'assistant', content: reply });
+                    appendMessage('assistant', reply);
+                }
+            } catch (error) {
+                removeTypingIndicator();
+                appendMessage('assistant', '❌ No se pudo conectar con el servidor de Groq. Verifica tu conexión a internet e inténtalo de nuevo.');
+            } finally {
+                sendBtn.disabled = false;
+            }
+        }
+
+        function escapeHtml(str) {
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
+    </script>
+</body>
+</html>
